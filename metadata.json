@@ -1,0 +1,6 @@
+{
+  "name": "Guía Docente - Banco de Preguntas, Normativa Básica 2026",
+  "description": "Aplicación interactiva de tarjetas didácticas (flashcards) para el estudio de la normativa básica docente 2026 en Bolivia, incluyendo reglamentos, leyes y protocolos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
