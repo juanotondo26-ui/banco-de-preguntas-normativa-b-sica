@@ -342,24 +342,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* DRIVER LINK ACCESS info line */}
-      <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs sm:text-sm font-medium">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-          <span className="flex items-center gap-2">
-            <span className="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-            Fuentes oficiales contrastadas directamente de los archivos de la carpeta ministerial.
-          </span>
-          <a 
-            href="https://drive.google.com/drive/folders/153ZRRtJsywZ5YtHq6tH_AxTqYLpW1Wdh?usp=drive_link" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="text-[#1976d2] hover:text-blue-800 font-semibold flex items-center gap-1 group transition-colors"
-          >
-            Acceder al Drive de Fuentes Normativas
-            <ExternalLink className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </a>
-        </div>
-      </div>
 
       {/* MODULE TAB NAVIGATION */}
       <nav className="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-40">
@@ -1002,58 +984,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* QUICK DIRECT INDEX OF QUESTIONS */}
-          <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 max-h-[380px] flex flex-col">
-            <h3 className="font-bold text-slate-800 text-sm mb-2 flex items-center gap-1.5 border-b border-slate-100 pb-2.5 shrink-0">
-              <Eye className="w-4 h-4 text-[#1976d2]" />
-              Lista de Preguntas en Módulo
-            </h3>
-            
-            <p className="text-[10px] text-slate-400 mb-2.5 shrink-0 leading-normal">
-              Haz clic directamente en cualquier pregunta para abrirla en el visualizador.
-            </p>
-
-            <div className="overflow-y-auto flex-1 pr-1 space-y-1.5 scrollbar-thin">
-              {filteredCards.map((card, idx) => {
-                const isCurrent = activeCardIndex === idx;
-                const isLearned = progress.learned[card.id];
-
-                return (
-                  <button
-                    key={card.id}
-                    onClick={() => {
-                      setProgress(prev => ({
-                        ...prev,
-                        currentCardIndex: { ...prev.currentCardIndex, [activeTab]: idx }
-                      }));
-                      setIsFlipped(false);
-                    }}
-                    className={`w-full text-left p-2 rounded-lg text-xs transition-all border cursor-pointer flex items-start gap-2 ${
-                      isCurrent 
-                        ? "bg-blue-50 text-blue-900 border-blue-200 font-bold" 
-                        : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-150 hover:border-slate-250"
-                    }`}
-                  >
-                    <span className={`w-5 h-5 rounded-md flex items-center justify-center font-mono font-bold text-[10px] shrink-0 ${
-                      isCurrent 
-                        ? "bg-blue-600 text-white" 
-                        : isLearned 
-                          ? "bg-emerald-100 text-emerald-800" 
-                          : "bg-slate-200 text-slate-600"
-                    }`}>
-                      {idx + 1}
-                    </span>
-                    <span className="line-clamp-2 leading-tight">
-                      {card.question}
-                    </span>
-                    {isLearned && (
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-500 shrink-0 ml-auto self-center" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
 
         </section>
 
